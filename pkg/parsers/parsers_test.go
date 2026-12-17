@@ -160,6 +160,18 @@ func TestParseInterfaceFromRaw(t *testing.T) {
 	require.Equal(t, "salary=1000000000", output[1])
 }
 
+func TestParseFormArrayFromJSON(t *testing.T) {
+	var params map[string]interface{}
+	require.NoError(t, json.Unmarshal([]byte(`{"values":[1000000000,true,0,false,-1.25,0]}`), &params))
+
+	output, err := ParseToFormData(params, nil)
+	require.NoError(t, err)
+	require.Equal(t, []string{
+		"values[]=1000000000", "values[]=true", "values[]=0",
+		"values[]=false", "values[]=-1.25", "values[]=0",
+	}, output)
+}
+
 func TestParseInterfaceToJSONFromRaw(t *testing.T) {
 	var rawFixtureData = []byte(`{
 		"salary": 1000000000,

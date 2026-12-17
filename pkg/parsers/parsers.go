@@ -241,6 +241,10 @@ func ParseArrayForFormData(params []interface{}, parent string, queryRespMap map
 			data = append(data, fmt.Sprintf("%s[]=%s", parent, parsed))
 		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
 			data = append(data, fmt.Sprintf("%s[]=%v", parent, v.Int()))
+		case reflect.Float32, reflect.Float64:
+			data = append(data, fmt.Sprintf("%s[]=%s", parent, strconv.FormatFloat(v.Float(), 'f', -1, 64)))
+		case reflect.Bool:
+			data = append(data, fmt.Sprintf("%s[]=%t", parent, v.Bool()))
 		case reflect.Map:
 			m := value.(map[string]interface{})
 			// When we parse arrays of maps, we want to track the index of the element for the request
